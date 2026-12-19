@@ -1,0 +1,22 @@
+.crm-expand [hidden], .crm-toggle[aria-expanded="false"] .crm-open,
+.crm-toggle[aria-expanded="true"] .crm-closed, .crm-toggle .crm-icon:empty {display:none!important}
+.crm-body,.crm-full,.crm-preview {display:flow-root}
+.crm-actions {display:flex; margin-block-start:1em}
+.crm-expand button.crm-toggle {
+ display:flex; align-items:center; width:100%; gap:var(--crm-gap, .85em);
+ background:transparent; color:inherit; font:inherit; font-weight:600; text-transform:none;
+ border:0 solid currentColor; border-radius:0; padding:.4em 0; cursor:pointer;
+ white-space:normal; text-align:start; transition:background-color .2s,color .2s,border-color .2s;
+}
+.crm-expand button.crm-toggle:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+.crm-main {flex:1; display:flex; align-items:center; gap:var(--crm-gap,.85em)}
+.crm-main[data-position="after"] .crm-icon {order:1}
+.crm-toggle .crm-icon {display:inline-flex; color:var(--crm-icon,currentColor); font-size:var(--crm-size,1em)}
+.crm-toggle .crm-icon svg {width:1em;height:1em;fill:currentColor}
+.crm-end {transition:transform .2s}
+.crm-toggle[aria-expanded="true"] .crm-end {transform:rotate(90deg)}
+@media(prefers-reduced-motion:reduce){.crm-expand button.crm-toggle,.crm-end {transition:none}}
+@media print {
+ .crm-expand .crm-body .crm-full[hidden]{display:block!important}
+ .crm-preview,.crm-actions {display:none!important}
+}
